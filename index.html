@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playbook Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Trusted Uninstaller</p>
+      <h1>Playbook Studio</h1>
+      <p>Load, inspect, validate, and export Playbooks entirely in your browser.</p>
+    </div>
+    <button id="loadExample" type="button">Load example</button>
+  </header>
+
+  <main>
+    <section class="panel input-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Playbook</h2>
+          <p>Drop a YAML file or paste YAML/JSON below.</p>
+        </div>
+        <label class="button" for="fileInput">Open file</label>
+        <input id="fileInput" type="file" accept=".yml,.yaml,.json,text/yaml,application/json" hidden>
+      </div>
+      <div id="dropZone" class="drop-zone">
+        <textarea id="editor" spellcheck="false" aria-label="Playbook editor"></textarea>
+      </div>
+      <div class="actions">
+        <button id="validate" type="button" class="primary">Validate</button>
+        <button id="download" type="button">Export JSON</button>
+        <button id="copy" type="button">Copy JSON</button>
+      </div>
+    </section>
+
+    <aside class="panel result-panel">
+      <h2>Validation</h2>
+      <div id="status" class="status neutral">Waiting for a Playbook</div>
+      <dl>
+        <div><dt>Actions</dt><dd id="actionCount">0</dd></div>
+        <div><dt>Tags</dt><dd id="tagCount">0</dd></div>
+        <div><dt>Size</dt><dd id="fileSize">0 bytes</dd></div>
+      </dl>
+      <h3>Detected actions</h3>
+      <ul id="actionList" class="action-list">
+        <li>None yet</li>
+      </ul>
+      <h3>Warnings</h3>
+      <ul id="warnings" class="warnings">
+        <li>No warnings</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    Browser-only tool. It does not execute commands or modify this device.
+  </footer>
+
+  <script src="./vendor/js-yaml.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

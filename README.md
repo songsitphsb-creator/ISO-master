@@ -2,6 +2,15 @@
 
 Core functionality used by AME Wizard.
 
+## Playbook Studio (browser)
+
+The repository includes a browser-only Playbook Studio for loading, validating,
+editing, and exporting YAML/JSON Playbooks. It runs on GitHub Pages and never
+executes Playbook actions or modifies the host operating system.
+
+Open `index.html` locally or use the GitHub Pages deployment configured in
+`.github/workflows/pages.yml`.
+
 ## CLI Usage
 
 *We do not recommend CLI usage for normal users, instead use [AME Wizard](https://ameliorated.io/).*
