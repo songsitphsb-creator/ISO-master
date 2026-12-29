@@ -1,0 +1,25 @@
+name: Linux source validation
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Windows project structure
+        shell: bash
+        run: |
+          test -f TrustedUninstaller.sln
+          test -f TrustedUninstaller.CLI/TrustedUninstaller.CLI.csproj
+          test -f TrustedUninstaller.Shared/TrustedUninstaller.Shared.csproj
+          grep -q '<TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>' TrustedUninstaller.CLI/TrustedUninstaller.CLI.csproj
+          grep -q '<TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>' TrustedUninstaller.Shared/TrustedUninstaller.Shared.csproj
+
+      - name: Verify source integrity
+        shell: bash
+        run: |
+          find . -type f -name '*.cs' -print0 | xargs -0 -r -n1 test -s
